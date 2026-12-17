@@ -1,15 +1,7 @@
 # Kac-Zwanzig-Thermal-Oscillator-Baths
 **Kac–Zwanzig oscillator-bath simulations**
 
-This project implements the explicitly coupled particle–oscillator Hamiltonian and verifies its numerical dynamics against independent harmonic normal-mode solutions. The C code follows the per-object structs and create–initialize–simulate–destroy organization preferred in the supplied `Dynamics_Spins_Lattice.c` template.
-
-The shared solver lives in `common/`. Stage 1 experiments, raw data, exact references, figures, and movies live in `harmonic_benchmarks/`. Each later damping model has a separate directory. The original supplied sources are reference material; they are not edited by this project.
-
-**Stage 1 is complete and passed.** Start with the [benchmark report](harmonic_benchmarks/STAGE1_REPORT.md), [PDF report](harmonic_benchmarks/STAGE1_REPORT.pdf), [convergence plot](harmonic_benchmarks/figures/timestep_convergence.pdf), and [dynamics movie](harmonic_benchmarks/movies/harmonic_bath_dynamics.mp4). There are seven benchmark cases, 29 primary simulation runs, 12 PDF/PNG figure groups, and a verified 601-frame movie. The [stage certificate](harmonic_benchmarks/STAGE1_CERTIFICATE.json) binds results, source checks, and visual assets.
-
-**Stage 2 is complete: all five validation gates passed.** Read the [Stage 2 report](STAGE2_REPORT.md) or its [PDF](STAGE2_REPORT.pdf) for canonical initialization, finite-bath thermal identities, deterministic exponential convergence, thermal exponential response and the classical-viscous comparison. The [certificate](STAGE2_CERTIFICATE.json) identifies the final accepted runs. New movies show the [exponential oscillator bath](biot_exponential/results/gate3/run_001/movies/exponential_oscillator_dynamics.mp4) and the [thermal ensemble](biot_exponential/thermal/results/run_002/thermal_ensemble.mp4).
-
-A thermal statistical failure exposed correlations in the original realization-stream initialization. The corrected mapping retains the experiment seeds, passes the repeated validations and a [million-realization stream audit](thermal_benchmarks/rng_audit/RNG_INITIALIZATION_AUDIT.md). Failed data, old source snapshots and superseded screening results remain available. Final thermal acceptance uses Gate 1 run 005, Gate 2 run 003 and thermal Gate 4 run 002.
+This project implements the explicitly coupled particle–oscillator Hamiltonian and verifies its numerical dynamics against independent harmonic normal-mode solutions. The shared solver lives in `common/`. Stage 1 experiments, raw data, exact references, figures, and movies live in `harmonic_benchmarks/`. Each later damping model has a separate directory. The original supplied sources are reference material; they are not edited by this project.
 
 For the physical code, read [the structs](common/include/zwanzig.h) and [forces, energies, and integration](common/src/zwanzig.c). Input/output handling is in [main.c](common/src/main.c). The [benchmark-method note](harmonic_benchmarks/BENCHMARK_METHOD.md) defines the independent references and measured errors.
 
@@ -48,5 +40,9 @@ Build the new C utilities and reproduce their checks with:
 make -C thermal_benchmarks sampler ensemble test-sampling
 .venv/bin/python tools/check_stage2_core.py
 ```
-
 Gate reports give exact regeneration commands and require new output directories. The final thermal ensemble uses a C response-basis propagator for harmonic linearity, checked against 64 directly evolved C realizations per case. The full initial states, tested-lag results, basis map and complete selected trajectories are retained; total-energy checks in that larger run apply to the direct subset. Numerical, cutoff, frequency-discretization and statistical errors are reported separately.
+
+**Stage 1** Start with the [benchmark report](harmonic_benchmarks/STAGE1_REPORT.md), [PDF report](harmonic_benchmarks/STAGE1_REPORT.pdf), [convergence plot](harmonic_benchmarks/figures/timestep_convergence.pdf), and [dynamics movie](harmonic_benchmarks/movies/harmonic_bath_dynamics.mp4). There are seven benchmark cases, 29 primary simulation runs, 12 PDF/PNG figure groups, and a verified 601-frame movie. The [stage certificate](harmonic_benchmarks/STAGE1_CERTIFICATE.json) binds results, source checks, and visual assets.
+
+**Stage 2** Read the [Stage 2 report](STAGE2_REPORT.md) or its [PDF](STAGE2_REPORT.pdf) for canonical initialization, finite-bath thermal identities, deterministic exponential convergence, thermal exponential response and the classical-viscous comparison. The [certificate](STAGE2_CERTIFICATE.json) identifies the final accepted runs. New movies show the [exponential oscillator bath](biot_exponential/results/gate3/run_001/movies/exponential_oscillator_dynamics.mp4) and the [thermal ensemble](biot_exponential/thermal/results/run_002/thermal_ensemble.mp4).
+
